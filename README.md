@@ -1,0 +1,41 @@
+# 20396 I Ching Muse · 易经版
+
+An I Ching casting, charting and interpretation judgement layer for Muse: three-coin and manual casting, changing lines, relating hexagram, structured reading, and a learning mode for the 64 hexagrams. Dedicated to clear-headed reflection and technical exchange between enthusiasts.
+
+给 Muse 用的易经起卦、排盘、解卦判断层：三枚铜钱与手动起卦、动爻、变卦、结构化解卦，以及六十四卦学习模式。致力于清醒反思与爱好者之间的技术交流。
+
+## Install / 一句话安装
+
+> Please install 20396 I Ching (github.com/Q20396/20396-iching), back up first, then tell me what it can do.
+> 请安装 20396 I Ching（github.com/Q20396/20396-iching），先备份，装好告诉我能做什么。
+
+## What it does / 能做什么
+
+- Cast / 起卦：three coins six times, manual lines, or a hexagram the user already has.
+- Chart / 排盘：primary hexagram, changing lines, relating hexagram, upper/lower trigrams.
+- Read / 解卦：conclusion first, then judgement, changing lines, relating hexagram, and one practical next step.
+- Learn / 学习：64 hexagrams by trigram pair, relationships, quiz questions with explanations, journal prompts.
+- A standalone casting page is included at `app/iching.html` (open it in any browser, no install). / 附带独立起卦页 `app/iching.html`，浏览器直接打开。
+
+## Boundaries / 边界
+
+For reflection, learning and entertainment. It does not predict certain outcomes and never replaces medical, legal or financial advice. No fear-selling, no "pay to break the curse" framing.
+
+用于反思、学习与娱乐。不预言确定结果，不替代医疗、法律、财务建议。不吓唬人，不搞付费破局那一套。
+
+## Copyright notice / 版权声明
+
+The I Ching text itself is ancient and public domain. All explanations, structure and code in this repository are original writing by the 20396 project; no third-party page code, interface or commentary is copied. If a rights holder believes anything here infringes, contact us and it will be removed on notice.
+
+《易经》原文为古代公版文本。本仓库的解说、结构与代码均为 20396 项目原创，未复制任何第三方页面代码、界面或注释。如权利人认为侵权，联系后收到通知即删除。
+
+## Family / 家族
+
+- 20396 Everyday: github.com/Q20396/20396-everyday-muse
+- 20396 Code: github.com/Q20396/20396-code-muse
+- 20396 Coffee: github.com/Q20396/20396-coffee
+- 20396 Shield: github.com/Q20396/20396-shield
+
+Watermark / 水印指纹：20396-ICHING-FP-20261227-C5
+
+If this helps you, a Star is appreciated. / 有用请点个 Star。

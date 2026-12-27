@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20396 I Ching · 起卦</title>
+<style>
+body{margin:0;background:#141210;color:#ece5d8;font-family:Georgia,"Songti SC",serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+main{max-width:520px;width:92%;text-align:center;padding:32px 0 64px;position:relative}
+h1{font-size:28px;letter-spacing:.35em;font-weight:400}
+.sub{color:#a89a7d;font-size:13px;letter-spacing:.2em}
+button{background:#c9a45c;color:#141210;border:0;padding:12px 34px;font-size:16px;border-radius:999px;cursor:pointer;font-family:inherit}
+button:active{transform:scale(.97)}
+.coins{font-size:34px;letter-spacing:.4em;height:48px;color:#c9a45c}
+.hex{display:inline-block;margin:18px 26px;vertical-align:top}
+.hex h2{font-size:19px;font-weight:400;letter-spacing:.15em}
+.line{display:flex;gap:8px;justify-content:center;margin:7px 0;height:9px}
+.seg{width:52px;background:#ece5d8;border-radius:2px}
+.seg.gap{background:transparent}
+.mark{color:#c9a45c;width:18px;font-size:13px;line-height:9px}
+.note{color:#a89a7d;font-size:14px;line-height:1.8;max-width:420px;margin:14px auto}
+.wm{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:rotate(-24deg);font-size:64px;letter-spacing:.3em;color:rgba(201,164,92,.07);white-space:nowrap}
+footer{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#6f6450;font-size:12px;letter-spacing:.25em}
+</style></head><body>
+<div class="wm">20396 I CHING</div>
+<main>
+<h1>起 卦</h1><div class="sub">THREE COINS · SIX LINES</div>
+<p class="note">心里想着一个问题，掷六次铜钱，自下而上成卦。老阴老阳为动爻，动则生变卦。</p>
+<div class="coins" id="coins">○ ○ ○</div>
+<div id="out"></div>
+<button id="cast">掷 币 成 爻</button>
+<p class="note" id="log"></p>
+</main>
+<footer>20396 I CHING · 20396-ICHING-FP-20261227-C5</footer>
+<script>
+// Original implementation by the 20396 project. Trigram names are traditional public-domain data.
+const TRI={'111':'乾天','110':'兑泽','101':'离火','100':'震雷','011':'巽风','010':'坎水','001':'艮山','000':'坤地'};
+const NAMES={
+'乾天':['乾为天','天泽履','天火同人','天雷无妄','天风姤','天水讼','天山遁','天地否'],
+'兑泽':['泽天夬','兑为泽','泽火革','泽雷随','泽风大过','泽水困','泽山咸','泽地萃'],
+'离火':['火天大有','火泽睽','离为火','火雷噬嗑','火风鼎','火水未济','火山旅','火地晋'],
+'震雷':['雷天大壮','雷泽归妹','雷火丰','震为雷','雷风恒','雷水解','雷山小过','雷地豫'],
+'巽风':['风天小畜','风泽中孚','风火家人','风雷益','巽为风','风水涣','风山渐','风地观'],
+'坎水':['水天需','水泽节','水火既济','水雷屯','水风井','坎为水','水山蹇','水地比'],
+'艮山':['山天大畜','山泽损','山火贲','山雷颐','山风蛊','山水蒙','艮为山','山地剥'],
+'坤地':['地天泰','地泽临','地火明夷','地雷复','地风升','地水师','地山谦','坤为地']};
+const ORDER=['乾天','兑泽','离火','震雷','巽风','坎水','艮山','坤地'];
+let lines=[];
+function nameOf(ls){const lo=TRI[ls.slice(0,3).join('')],up=TRI[ls.slice(3).join('')];return NAMES[up][ORDER.indexOf(lo)]+'（上'+up+'下'+lo+'）';}
+function draw(ls,marks,title){
+ let h='<div class="hex"><h2>'+title+'</h2>';
+ for(let i=5;i>=0;i--){h+='<div class="line">'+(ls[i]?'<div class="seg"></div><div class="seg"></div>':'<div class="seg"></div><div class="seg gap"></div><div class="seg"></div>')+'<span class="mark">'+(marks[i]||'')+'</span></div>';}
+ return h+'</div>';}
+document.getElementById('cast').onclick=()=>{
+ if(lines.length>=6){lines=[];document.getElementById('out').innerHTML='';document.getElementById('log').textContent='';}
+ const coins=[0,0,0].map(()=>Math.random()<.5?2:3);
+ const sum=coins.reduce((a,b)=>a+b,0);
+ document.getElementById('coins').textContent=coins.map(c=>c===3?'●':'○').join(' ');
+ lines.push({v:sum===7||sum===9?1:0,ch:sum===6||sum===9,sum});
+ document.getElementById('log').textContent='第'+lines.length+'爻 · 和 '+sum+(sum===6?' 老阴动':sum===9?' 老阳动':sum===7?' 少阳':' 少阴');
+ const ls=lines.map(l=>l.v),marks=lines.map(l=>l.ch?(l.v?'○':'×'):'');
+ let h=draw(ls.concat(Array(6-lines.length).fill(0)),marks,'本卦'+(lines.length===6?' · '+nameOf(ls):''));
+ if(lines.length===6){
+   const rel=lines.map(l=>l.ch?1-l.v:l.v);
+   if(lines.some(l=>l.ch))h+=draw(rel,[],'变卦 · '+nameOf(rel));
+   else h+='<p class="note">无动爻，以本卦卦辞为主。</p>';
+   document.getElementById('cast').textContent='再 起 一 卦';
+ } else document.getElementById('cast').textContent='掷 币 成 爻（'+lines.length+'/6）';
+ document.getElementById('out').innerHTML=h;
+};
+</script></body></html>

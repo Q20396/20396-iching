@@ -1,0 +1,6 @@
+name: "20396_iching"
+title: "20396 I Ching Muse"
+description: "I Ching casting, charting and interpretation judgement layer for Muse: three-coin/manual casting, changing lines, relating hexagram, conclusion-first structured reading, 64-hexagram learning and quiz mode. Use whenever the user asks to cast a hexagram, interpret one, learn the I Ching, or reflect on a situation through it. For reflection and learning, never deterministic prediction or medical/legal/financial advice."
+category: "Work and knowledge"
+include_in_prompt: true
+version: "v0.1.0-beta1"
