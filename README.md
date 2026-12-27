@@ -17,6 +17,12 @@ An I Ching casting, charting and interpretation judgement layer for Muse: three-
 - Learn / 学习：64 hexagrams by trigram pair, relationships, quiz questions with explanations, journal prompts.
 - A standalone page is included at `app/iching.html` (open it in any browser, no install): casting with a one-line theme for the result, copy-to-Muse reading text, a searchable 64-hexagram matrix, and on-device history/favorites (localStorage, exportable as JSON). / 附带独立页面 `app/iching.html`，浏览器直接打开：起卦结果带一句话卦义、可一键复制给 Muse 解卦、六十四卦可搜索矩阵、历史与收藏存本机（localStorage，可导出 JSON）。
 
+## 30-second demo / 30 秒演示
+
+A Three.js 3D demo in seven acts: opening → three-coin casting → six-line charting (Peace 地天泰 → Great Taming 山天大畜, changing line in red) → plain-language reading → the eight trigrams and 64 hexagrams → a quick quiz → 20396 watermark stamp and one-sentence install (copyable). Bagua ring rotating around a taijitu, coins tossed and flipping; Chinese/English one-tap switch with natural human-like narration and subtitles, about 30 seconds with chapter progress, play/pause/replay. Demo page not yet published with a public link.
+
+Three.js 3D 七幕演示：开场 → 摇铜钱起卦 → 六爻排盘（地天泰 → 山天大畜，红动爻）→ 大白话解卦 → 八卦与六十四卦学习 → 小测验 → 20396 水印印章与一句话安装（可复制）。八卦环绕太极图旋转，铜钱抛起翻转；中英文一键切换，自然真人感旁白带字幕，全程约 30 秒，带章节进度与播放/暂停/重播。演示页暂未发布公开链接。
+
 ## Boundaries / 边界
 
 For reflection, learning and entertainment. It does not predict certain outcomes and never replaces medical, legal or financial advice. No fear-selling, no "pay to break the curse" framing.
