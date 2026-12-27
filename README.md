@@ -15,7 +15,7 @@ An I Ching casting, charting and interpretation judgement layer for Muse: three-
 - Chart / 排盘：primary hexagram, changing lines, relating hexagram, upper/lower trigrams.
 - Read / 解卦：conclusion first, then judgement, changing lines, relating hexagram, and one practical next step.
 - Learn / 学习：64 hexagrams by trigram pair, relationships, quiz questions with explanations, journal prompts.
-- A standalone casting page is included at `app/iching.html` (open it in any browser, no install). / 附带独立起卦页 `app/iching.html`，浏览器直接打开。
+- A standalone page is included at `app/iching.html` (open it in any browser, no install): casting with a one-line theme for the result, copy-to-Muse reading text, a searchable 64-hexagram matrix, and on-device history/favorites (localStorage, exportable as JSON). / 附带独立页面 `app/iching.html`，浏览器直接打开：起卦结果带一句话卦义、可一键复制给 Muse 解卦、六十四卦可搜索矩阵、历史与收藏存本机（localStorage，可导出 JSON）。
 
 ## Boundaries / 边界
 

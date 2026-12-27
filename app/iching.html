@@ -3,36 +3,94 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>20396 I Ching · 起卦</title>
 <style>
-body{margin:0;background:#141210;color:#ece5d8;font-family:Georgia,"Songti SC",serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
-main{max-width:520px;width:92%;text-align:center;padding:32px 0 64px;position:relative}
-h1{font-size:28px;letter-spacing:.35em;font-weight:400}
-.sub{color:#a89a7d;font-size:13px;letter-spacing:.2em}
-button{background:#c9a45c;color:#141210;border:0;padding:12px 34px;font-size:16px;border-radius:999px;cursor:pointer;font-family:inherit}
+*{box-sizing:border-box}
+body{margin:0;background:#141210;color:#ece5d8;font-family:Georgia,"Songti SC",serif;min-height:100vh}
+main{max-width:760px;width:94%;margin:0 auto;text-align:center;padding:36px 0 72px;position:relative;z-index:1}
+h1{font-size:28px;letter-spacing:.35em;font-weight:400;margin:0}
+.sub{color:#a89a7d;font-size:13px;letter-spacing:.2em;margin-top:8px}
+h2.sec{font-size:19px;font-weight:400;letter-spacing:.25em;margin:44px 0 6px}
+button{background:#c9a45c;color:#141210;border:0;padding:12px 30px;font-size:16px;border-radius:999px;cursor:pointer;font-family:inherit}
 button:active{transform:scale(.97)}
-.coins{font-size:34px;letter-spacing:.4em;height:48px;color:#c9a45c}
-.hex{display:inline-block;margin:18px 26px;vertical-align:top}
-.hex h2{font-size:19px;font-weight:400;letter-spacing:.15em}
-.line{display:flex;gap:8px;justify-content:center;margin:7px 0;height:9px}
-.seg{width:52px;background:#ece5d8;border-radius:2px}
+button.ghost{background:transparent;color:#c9a45c;border:1px solid #6f5c33;padding:8px 18px;font-size:14px}
+button.small{padding:6px 14px;font-size:13px}
+input[type=text],input[type=search]{background:#1e1a15;color:#ece5d8;border:1px solid #4a3f2c;border-radius:999px;padding:11px 18px;font-size:15px;font-family:inherit;width:min(440px,92%);text-align:center;outline:none}
+input:focus{border-color:#c9a45c}
+.coins{font-size:34px;letter-spacing:.4em;height:48px;color:#c9a45c;margin-top:10px}
+.hex{display:inline-block;margin:16px 22px;vertical-align:top;min-width:150px}
+.hex h3{font-size:18px;font-weight:400;letter-spacing:.12em;margin:0 0 10px}
+.line{display:flex;gap:8px;justify-content:center;align-items:center;margin:7px 0;height:9px}
+.seg{width:52px;height:9px;background:#ece5d8;border-radius:2px}
+.seg.wide{width:112px}
 .seg.gap{background:transparent}
-.mark{color:#c9a45c;width:18px;font-size:13px;line-height:9px}
-.note{color:#a89a7d;font-size:14px;line-height:1.8;max-width:420px;margin:14px auto}
-.wm{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:rotate(-24deg);font-size:64px;letter-spacing:.3em;color:rgba(201,164,92,.07);white-space:nowrap}
-footer{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#6f6450;font-size:12px;letter-spacing:.25em}
+.mark{color:#c9a45c;width:18px;font-size:13px;line-height:9px;text-align:left}
+.note{color:#a89a7d;font-size:14px;line-height:1.8;max-width:560px;margin:14px auto}
+.card{border:1px solid #3a3226;border-radius:16px;padding:18px 20px;margin:18px auto;max-width:620px;text-align:left;background:rgba(30,26,21,.72)}
+.card h3{margin:0 0 8px;font-size:18px;font-weight:400;letter-spacing:.1em}
+.card p{margin:6px 0;line-height:1.8;font-size:15px}
+.card .theme{color:#e8d9b0}
+.card .dim,.dim{color:#a89a7d;font-size:13px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.matrixwrap{overflow-x:auto;padding:6px 2px}
+table.matrix{border-collapse:separate;border-spacing:4px;margin:10px auto;min-width:620px}
+table.matrix th{color:#a89a7d;font-size:12px;font-weight:400;letter-spacing:.1em;padding:4px}
+table.matrix td{padding:0}
+.cell{width:100%;min-width:68px;background:#1e1a15;color:#ece5d8;border:1px solid #3a3226;border-radius:10px;padding:8px 4px;font-size:13px;line-height:1.45}
+.cell .num{display:block;color:#a89a7d;font-size:11px}
+.cell:hover,.cell.sel{border-color:#c9a45c;color:#e8d9b0}
+.cell.dimmed{opacity:.22}
+.hist{max-width:620px;margin:14px auto;text-align:left}
+.histitem{border:1px solid #3a3226;border-radius:14px;padding:12px 16px;margin:10px 0;background:rgba(30,26,21,.72);cursor:pointer}
+.histitem:hover{border-color:#6f5c33}
+.histitem .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.histitem .name{font-size:16px;letter-spacing:.06em}
+.histitem .q{color:#a89a7d;font-size:13px;margin-top:4px;line-height:1.6;word-break:break-word}
+.star{background:none;border:0;color:#6f6450;font-size:20px;padding:2px 6px;cursor:pointer}
+.star.on{color:#c9a45c}
+.del{background:none;border:0;color:#6f6450;font-size:13px;padding:2px 6px;cursor:pointer;font-family:inherit}
+.del:hover{color:#d98a7a}
+label.chk{color:#a89a7d;font-size:14px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);background:#c9a45c;color:#141210;padding:10px 22px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:5;max-width:92%;text-align:center}
+.toast.show{opacity:1}
+.wm{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:rotate(-24deg);font-size:64px;letter-spacing:.3em;color:rgba(201,164,92,.07);white-space:nowrap;z-index:0}
+footer{position:fixed;bottom:0;left:0;right:0;text-align:center;color:#6f6450;font-size:12px;letter-spacing:.25em;padding:12px 0;background:linear-gradient(transparent,#141210 40%);z-index:2}
+@media(max-width:560px){.hex{margin:12px 8px;min-width:132px}h1{font-size:24px}}
 </style></head><body>
 <div class="wm">20396 I CHING</div>
 <main>
 <h1>起 卦</h1><div class="sub">THREE COINS · SIX LINES</div>
-<p class="note">心里想着一个问题，掷六次铜钱，自下而上成卦。老阴老阳为动爻，动则生变卦。</p>
-<div class="coins" id="coins">○ ○ ○</div>
-<div id="out"></div>
+<p class="note">心里想着一个问题，掷六次铜钱，自下而上成卦。老阴老阳为动爻，动则生变卦。用于反思与学习，不预言结果。</p>
+<input type="text" id="question" maxlength="120" placeholder="写下你的问题（可留空）" aria-label="你的问题">
+<div class="coins" id="coins" aria-hidden="true">○ ○ ○</div>
+<div id="out" aria-live="polite"></div>
+<div id="result"></div>
 <button id="cast">掷 币 成 爻</button>
 <p class="note" id="log"></p>
+
+<h2 class="sec">六十四卦</h2>
+<div class="sub">64 HEXAGRAMS · SEARCH &amp; MATRIX</div>
+<p class="note">按卦名、序号、上卦、下卦或主题搜索；点任意一格看卦义。行是上卦，列是下卦。</p>
+<input type="search" id="search" placeholder="搜索：乾 / 1 / 天 / 自强…" aria-label="搜索六十四卦">
+<p class="note" id="searchcount"></p>
+<div class="matrixwrap"><table class="matrix" id="matrix" aria-label="六十四卦矩阵"></table></div>
+<div id="detail"></div>
+
+<h2 class="sec">历史与收藏</h2>
+<div class="sub">HISTORY &amp; FAVORITES · SAVED ON THIS DEVICE</div>
+<p class="note">起完一卦自动存到这台设备（浏览器 localStorage），不上传。点一条可回看，☆ 收藏。</p>
+<div class="row">
+<label class="chk"><input type="checkbox" id="favonly"> 只看收藏</label>
+<button class="ghost small" id="export">导出 JSON</button>
+<button class="ghost small" id="clearhist">清空历史</button>
+</div>
+<div class="hist" id="hist"></div>
 </main>
+<div class="toast" id="toast" role="status"></div>
 <footer>20396 I CHING · 20396-ICHING-FP-20261227-C5</footer>
 <script>
-// Original implementation by the 20396 project. Trigram names are traditional public-domain data.
+// Original implementation by the 20396 project. Hexagram names and order are
+// traditional public-domain data; one-line themes below are original summaries.
 const TRI={'111':'乾天','110':'兑泽','101':'离火','100':'震雷','011':'巽风','010':'坎水','001':'艮山','000':'坤地'};
+const BITS={};Object.keys(TRI).forEach(k=>BITS[TRI[k]]=k.split('').map(Number));
 const NAMES={
 '乾天':['乾为天','天泽履','天火同人','天雷无妄','天风姤','天水讼','天山遁','天地否'],
 '兑泽':['泽天夬','兑为泽','泽火革','泽雷随','泽风大过','泽水困','泽山咸','泽地萃'],
@@ -43,27 +101,251 @@ const NAMES={
 '艮山':['山天大畜','山泽损','山火贲','山雷颐','山风蛊','山水蒙','艮为山','山地剥'],
 '坤地':['地天泰','地泽临','地火明夷','地雷复','地风升','地水师','地山谦','坤为地']};
 const ORDER=['乾天','兑泽','离火','震雷','巽风','坎水','艮山','坤地'];
-let lines=[];
-function nameOf(ls){const lo=TRI[ls.slice(0,3).join('')],up=TRI[ls.slice(3).join('')];return NAMES[up][ORDER.indexOf(lo)]+'（上'+up+'下'+lo+'）';}
+// King Wen order 1-64, by short name.
+const SEQ=['乾','坤','屯','蒙','需','讼','师','比','小畜','履','泰','否','同人','大有','谦','豫','随','蛊','临','观','噬嗑','贲','剥','复','无妄','大畜','颐','大过','坎','离','咸','恒','遁','大壮','晋','明夷','家人','睽','蹇','解','损','益','夬','姤','萃','升','困','井','革','鼎','震','艮','渐','归妹','丰','旅','巽','兑','涣','节','中孚','小过','既济','未济'];
+// Original one-line reflection themes (not a translation of the classic text).
+const THEME={
+'乾':'自强不息：主动推进，但留意过刚易折。','坤':'厚德载物：先承接与配合，柔顺中守住底线。',
+'屯':'初生艰难：起步多阻，先立根基再求展开。','蒙':'启蒙求教：不懂就问，蒙昧时忌自作聪明。',
+'需':'等待时机：条件未熟，养精蓄锐比硬冲好。','讼':'争讼冲突：先想清楚要赢什么，能和解则和解。',
+'师':'组织纪律：带队伍靠规矩与信任，忌意气用事。','比':'亲近结盟：选对同伴，亲比也要有分寸。',
+'小畜':'小有积蓄：力量还小，先蓄势、补短板。','履':'如履薄冰：走在规则边缘，谨慎得体最重要。',
+'泰':'通泰顺畅：上下相通时更要未雨绸缪。','否':'闭塞不通：沟通断了，先保全自己再等转机。',
+'同人':'志同道合：公开坦荡地找同路人。','大有':'大有收获：资源充足时，分配与谦逊定成败。',
+'谦':'谦逊受益：低调不是示弱，是给自己留余地。','豫':'安乐预备：顺势而动，但别沉溺于安逸。',
+'随':'随顺时势：跟对方向，随机应变而非随波逐流。','蛊':'整治积弊：旧问题要下手修，先理清再动手。',
+'临':'亲临督导：走近现场看实情，临事要趁早。','观':'观察自省：先看清全局与自己，再作判断。',
+'噬嗑':'咬合决断：有梗阻就果断处理，拖则生变。','贲':'文饰之美：外表重要，但别盖过实质。',
+'剥':'剥落衰退：根基在松动，守住核心、等周期。','复':'一阳来复：转机初现，小步恢复、别贪快。',
+'无妄':'无妄之灾：不妄为则无大过，意外面前守正。','大畜':'大有蓄积：停下来充电与积累，厚积薄发。',
+'颐':'颐养正道：管好入口——吃什么、说什么、听什么。','大过':'负担过重：栋梁将挠，该减负或换支撑。',
+'坎':'重重险阻：陷险时守信念，一步一步过。','离':'依附光明：靠对的光源，也要防依附成瘾。',
+'咸':'感应相通：以诚感人，感情事忌强求。','恒':'恒久之道：选对了就坚持，恒不是僵。',
+'遁':'退避隐遁：该退时退，退是保存实力。','大壮':'声势壮大：力量正盛，更忌恃强硬撞。',
+'晋':'晋升上进：光明在前，主动争取、顺势而上。','明夷':'光明受伤：环境不利时韬光养晦、守住内心。',
+'家人':'治家之道：先把内部秩序与分工理顺。','睽':'乖离分歧：立场不同，求小同、存大异。',
+'蹇':'行路艰难：前路有险，绕行或求援都比硬闯好。','解':'缓解松绑：问题开始松动，趁势收尾清理。',
+'损':'减损取舍：主动做减法，损下益上要心甘。','益':'增益助人：利他与投入正当时，乘势而为。',
+'夬':'决断去除：该断则断，公开透明地处理。','姤':'不期而遇：新因素闯入，先看清再靠近。',
+'萃':'聚集汇合：人气与资源汇聚，防杂乱无章。','升':'稳步上升：积小步成大步，顺势登高。',
+'困':'困顿受限：资源受困时守住言行，少说多做。','井':'井养不穷：回到根本资源，修井比找新井重要。',
+'革':'变革更新：旧制已到头，改要选对时机与人心。','鼎':'鼎新革故：新秩序建立，稳重与分工是关键。',
+'震':'震动惊醒：突发变动先稳住，再借震动调整。','艮':'止于当止：停下来，知止才能不乱。',
+'渐':'循序渐进：按步骤来，急进反成阻碍。','归妹':'关系错位：位置不对的结合，先认清再决定。',
+'丰':'丰盛盛大：高光时刻防盛极而衰，宜照亮他人。','旅':'旅途在外：客居他乡，低调、守规矩、少惹事。',
+'巽':'顺风而入：柔顺渗透，靠持续小步影响。','兑':'喜悦交流：开口沟通带来和悦，忌口舌之争。',
+'涣':'涣散疏解：人心散了先聚心，隔阂要化开。','节':'节制有度：定规矩、守限度，过节则苦。',
+'中孚':'诚信感通：心里有诚，话不用多。','小过':'小有过越：小事可为、大事慎为，宜下不宜上。',
+'既济':'事已完成：成功之后防松懈，守成比创业难。','未济':'未完成：最后一程最忌乱，收尾要稳。'};
+function shortOf(full){return full.indexOf('为')>0?full[0]:full.slice(2);}
+const HEX={};
+ORDER.forEach(up=>ORDER.forEach((lo,i)=>{
+  const full=NAMES[up][i],short=shortOf(full);
+  HEX[full]={full,short,up,lo,num:SEQ.indexOf(short)+1,theme:THEME[short],
+    lines:BITS[lo].concat(BITS[up])};
+}));
+function hexOf(ls){const lo=TRI[ls.slice(0,3).join('')],up=TRI[ls.slice(3).join('')];
+  return HEX[NAMES[up][ORDER.indexOf(lo)]];}
+const LINE_NAMES=['初爻','二爻','三爻','四爻','五爻','上爻'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer=null;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
+async function copyText(text,okMsg){
+  try{await navigator.clipboard.writeText(text);toast(okMsg);return true;}
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy');}catch(_){}
+    ta.remove();toast(ok?okMsg:'复制失败，请长按手动复制');return ok;
+  }
+}
 function draw(ls,marks,title){
- let h='<div class="hex"><h2>'+title+'</h2>';
- for(let i=5;i>=0;i--){h+='<div class="line">'+(ls[i]?'<div class="seg"></div><div class="seg"></div>':'<div class="seg"></div><div class="seg gap"></div><div class="seg"></div>')+'<span class="mark">'+(marks[i]||'')+'</span></div>';}
- return h+'</div>';}
-document.getElementById('cast').onclick=()=>{
- if(lines.length>=6){lines=[];document.getElementById('out').innerHTML='';document.getElementById('log').textContent='';}
- const coins=[0,0,0].map(()=>Math.random()<.5?2:3);
- const sum=coins.reduce((a,b)=>a+b,0);
- document.getElementById('coins').textContent=coins.map(c=>c===3?'●':'○').join(' ');
- lines.push({v:sum===7||sum===9?1:0,ch:sum===6||sum===9,sum});
- document.getElementById('log').textContent='第'+lines.length+'爻 · 和 '+sum+(sum===6?' 老阴动':sum===9?' 老阳动':sum===7?' 少阳':' 少阴');
- const ls=lines.map(l=>l.v),marks=lines.map(l=>l.ch?(l.v?'○':'×'):'');
- let h=draw(ls.concat(Array(6-lines.length).fill(0)),marks,'本卦'+(lines.length===6?' · '+nameOf(ls):''));
- if(lines.length===6){
-   const rel=lines.map(l=>l.ch?1-l.v:l.v);
-   if(lines.some(l=>l.ch))h+=draw(rel,[],'变卦 · '+nameOf(rel));
-   else h+='<p class="note">无动爻，以本卦卦辞为主。</p>';
-   document.getElementById('cast').textContent='再 起 一 卦';
- } else document.getElementById('cast').textContent='掷 币 成 爻（'+lines.length+'/6）';
- document.getElementById('out').innerHTML=h;
+  let h='<div class="hex"><h3>'+esc(title)+'</h3>';
+  for(let i=5;i>=0;i--){
+    h+='<div class="line">'+(ls[i]?'<div class="seg wide"></div>'
+      :'<div class="seg"></div><div class="seg gap"></div><div class="seg"></div>')
+      +'<span class="mark">'+esc(marks[i]||'')+'</span></div>';
+  }
+  return h+'</div>';
+}
+// ---------- history & favorites (localStorage) ----------
+const LS_KEY='iching20396.history.v1';
+function loadHist(){try{const a=JSON.parse(localStorage.getItem(LS_KEY)||'[]');
+  return Array.isArray(a)?a:[];}catch(e){return[];}}
+function saveHist(a){try{localStorage.setItem(LS_KEY,JSON.stringify(a.slice(0,100)));}catch(e){}}
+let history=loadHist();
+let current=null; // current completed record
+function readingText(r){
+  const p=HEX[r.primary],rel=r.relating?HEX[r.relating]:null;
+  const ch=r.changing.length?r.changing.map(i=>LINE_NAMES[i]).join('、'):'无动爻';
+  return '请用 20396 I Ching 帮我解这一卦（反思学习用，不预言、不替代专业建议）。\n'
+    +'问题：'+(r.question||'（未写）')+'\n'
+    +'起卦：三铜钱六掷，自下而上每爻之和 '+(r.sums?r.sums.join('、'):'（回看记录）')+'\n'
+    +'本卦：第'+p.num+'卦 '+p.full+'（上'+p.up+'下'+p.lo+'）— '+p.theme+'\n'
+    +'动爻：'+ch+'\n'
+    +(rel?'变卦：第'+rel.num+'卦 '+rel.full+'（上'+rel.up+'下'+rel.lo+'）— '+rel.theme+'\n'
+          :'无变卦，以本卦为主。\n')
+    +'请结论先行，再讲本卦处境、动爻提醒、变卦走向，最后给我一个可执行的下一步。\n'
+    +'20396 I Ching · 20396-ICHING-FP-20261227-C5';
+}
+function resultCard(r){
+  const p=HEX[r.primary],rel=r.relating?HEX[r.relating]:null;
+  const ch=r.changing.length?r.changing.map(i=>LINE_NAMES[i]).join('、'):'无动爻，以本卦卦义为主';
+  return '<div class="card"><h3>卦义 · 第'+p.num+'卦 '+esc(p.full)+'</h3>'
+    +'<p class="theme">'+esc(p.theme)+'</p>'
+    +'<p class="dim">上'+esc(p.up)+' · 下'+esc(p.lo)+' · 动爻：'+esc(ch)+'</p>'
+    +(rel?'<p>变卦 第'+rel.num+'卦 '+esc(rel.full)+'：<span class="theme">'+esc(rel.theme)+'</span></p>':'')
+    +'<p class="dim">一句话主题是原创反思摘要，不是卦辞翻译；正式解卦复制下面这段给 Muse。</p>'
+    +'<div class="row"><button class="small" id="copyread">复制给 Muse 解卦</button>'
+    +'<button class="ghost small" id="favcur">'+(r.fav?'★ 已收藏':'☆ 收藏这一卦')+'</button></div></div>';
+}
+function bindResult(r){
+  const c=$('copyread'),f=$('favcur');
+  if(c)c.onclick=()=>copyText(readingText(r),'已复制，粘贴给 Muse 即可解卦');
+  if(f)f.onclick=()=>{
+    r.fav=!r.fav;
+    const h=history.find(x=>x.id===r.id);if(h)h.fav=r.fav;
+    saveHist(history);$('result').innerHTML=resultCard(r);bindResult(r);renderHist();
+    toast(r.fav?'已收藏':'已取消收藏');
+  };
+}
+function showRecord(r){
+  current=r;
+  const ls=HEX[r.primary].lines;
+  const marks=[0,1,2,3,4,5].map(i=>r.changing.indexOf(i)>=0?(ls[i]?'○':'×'):'');
+  let h=draw(ls,marks,'本卦 · '+r.primary);
+  if(r.relating)h+=draw(HEX[r.relating].lines,[],'变卦 · '+r.relating);
+  $('out').innerHTML=h;
+  $('result').innerHTML=resultCard(r);bindResult(r);
+  $('log').textContent=(r.question?'问题：'+r.question+' · ':'')
+    +new Date(r.ts).toLocaleString();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderHist(){
+  const favOnly=$('favonly').checked;
+  const list=history.filter(r=>!favOnly||r.fav);
+  if(!list.length){$('hist').innerHTML='<p class="note">'
+    +(favOnly?'还没有收藏的卦。起一卦，点 ☆ 就能收藏。':'还没有历史。起完第一卦会自动存这里。')
+    +'</p>';return;}
+  $('hist').innerHTML=list.map(r=>{
+    const p=HEX[r.primary];
+    return '<div class="histitem" data-id="'+r.id+'" role="button" tabindex="0" aria-label="回看第'+p.num+'卦 '+esc(p.full)+'">'
+      +'<div class="top"><span class="name">第'+p.num+'卦 '+esc(p.full)
+      +(r.relating?' → '+esc(r.relating):'')+'</span>'
+      +'<span><button class="star'+(r.fav?' on':'')+'" data-star="'+r.id+'" aria-label="收藏切换">'+(r.fav?'★':'☆')+'</button>'
+      +'<button class="del" data-del="'+r.id+'" aria-label="删除这条">删除</button></span></div>'
+      +(r.question?'<div class="q">'+esc(r.question)+'</div>':'')
+      +'<div class="q dim">'+new Date(r.ts).toLocaleString()
+      +(r.changing.length?' · 动爻 '+r.changing.map(i=>LINE_NAMES[i]).join('、'):' · 无动爻')
+      +'</div></div>';
+  }).join('');
+  document.querySelectorAll('.histitem').forEach(el=>{
+    const open=()=>{const r=history.find(x=>String(x.id)===el.dataset.id);if(r)showRecord(r);};
+    el.onclick=e=>{if(e.target.closest('button'))return;open();};
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};
+  });
+  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{
+    const r=history.find(x=>String(x.id)===b.dataset.star);if(!r)return;
+    r.fav=!r.fav;saveHist(history);renderHist();
+    if(current&&current.id===r.id){current.fav=r.fav;$('result').innerHTML=resultCard(current);bindResult(current);}
+  });
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    history=history.filter(x=>String(x.id)!==b.dataset.del);
+    saveHist(history);renderHist();toast('已删除这条历史');
+  });
+}
+$('favonly').onchange=renderHist;
+$('clearhist').onclick=()=>{
+  if(!history.length){toast('历史本来就是空的');return;}
+  if(!confirm('清空全部历史与收藏？此操作只影响这台设备。'))return;
+  history=[];saveHist(history);renderHist();toast('历史已清空');
 };
+$('export').onclick=()=>{
+  if(!history.length){toast('还没有历史可导出');return;}
+  const blob=new Blob([JSON.stringify({app:'20396 I Ching',fingerprint:'20396-ICHING-FP-20261227-C5',
+    exportedAt:new Date().toISOString(),history},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='20396-iching-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('已导出 JSON');
+};
+// ---------- 64 hexagram search & matrix ----------
+let selected=null;
+function detailCard(h){
+  return '<div class="card"><h3>第'+h.num+'卦 · '+esc(h.full)+'</h3>'
+    +draw(h.lines,[],h.short)
+    +'<p class="theme">'+esc(h.theme)+'</p>'
+    +'<p class="dim">上卦 '+esc(h.up)+' · 下卦 '+esc(h.lo)+' · 序号 '+h.num+'/64</p>'
+    +'<div class="row"><button class="ghost small" id="copydetail">复制这一卦给 Muse</button></div></div>';
+}
+function renderMatrix(){
+  const q=$('search').value.trim();
+  let matchCount=0;
+  let h='<tr><th>上\\下</th>'+ORDER.map(lo=>'<th>'+lo+'</th>').join('')+'</tr>';
+  ORDER.forEach(up=>{
+    h+='<tr><th>'+up+'</th>';
+    ORDER.forEach((lo,i)=>{
+      const hex=HEX[NAMES[up][i]];
+      const hay=hex.full+' '+hex.short+' '+hex.num+' '+hex.up+' '+hex.lo+' '+hex.theme;
+      const hit=!q||hay.indexOf(q)>=0;
+      if(hit)matchCount++;
+      h+='<td><button class="cell'+(hit?'':' dimmed')
+        +(selected===hex.full?' sel':'')+'" data-hex="'+esc(hex.full)
+        +'" aria-label="第'+hex.num+'卦 '+esc(hex.full)+'">'
+        +'<span class="num">'+hex.num+'</span>'+esc(hex.short)+'</button></td>';
+    });
+    h+='</tr>';
+  });
+  $('matrix').innerHTML=h;
+  $('searchcount').textContent=q?('找到 '+matchCount+' 卦（其余已淡出，点任意格看卦义）')
+    :'共 64 卦，点任意格看卦义。';
+  document.querySelectorAll('[data-hex]').forEach(b=>b.onclick=()=>{
+    selected=b.dataset.hex;
+    const hex=HEX[selected];
+    $('detail').innerHTML=detailCard(hex);
+    renderMatrix();
+    const c=$('copydetail');
+    if(c)c.onclick=()=>copyText(
+      '请用 20396 I Ching 给我讲第'+hex.num+'卦 '+hex.full+'（上'+hex.up+'下'+hex.lo+'）：'
+      +'先一句结论，再讲处境、常见误读和一个反思问题。主题参考：'+hex.theme
+      +'\n20396 I Ching · 20396-ICHING-FP-20261227-C5','已复制，粘贴给 Muse 即可');
+    $('detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+}
+$('search').oninput=renderMatrix;
+// ---------- casting ----------
+let lines=[];
+$('cast').onclick=()=>{
+  if(lines.length>=6){lines=[];current=null;$('out').innerHTML='';$('result').innerHTML='';$('log').textContent='';}
+  const coins=[0,0,0].map(()=>Math.random()<.5?2:3);
+  const sum=coins.reduce((a,b)=>a+b,0);
+  $('coins').textContent=coins.map(c=>c===3?'●':'○').join(' ');
+  lines.push({v:sum===7||sum===9?1:0,ch:sum===6||sum===9,sum});
+  $('log').textContent='第'+lines.length+'爻 · 和 '+sum
+    +(sum===6?' 老阴动':sum===9?' 老阳动':sum===7?' 少阳':' 少阴');
+  const ls=lines.map(l=>l.v),marks=lines.map(l=>l.ch?(l.v?'○':'×'):'');
+  const padded=ls.concat(Array(6-lines.length).fill(0));
+  let h=draw(padded,marks,'本卦'+(lines.length===6?' · '+hexOf(ls).full:''));
+  if(lines.length===6){
+    const p=hexOf(ls);
+    const changing=lines.map((l,i)=>l.ch?i:-1).filter(i=>i>=0);
+    const rel=changing.length?hexOf(lines.map(l=>l.ch?1-l.v:l.v)):null;
+    if(rel)h+=draw(rel.lines,[],'变卦 · '+rel.full);
+    else h+='<p class="note">无动爻，以本卦卦义为主。</p>';
+    const rec={id:Date.now(),ts:Date.now(),question:$('question').value.trim(),
+      sums:lines.map(l=>l.sum),primary:p.full,relating:rel?rel.full:null,
+      changing,fav:false};
+    history.unshift(rec);saveHist(history);renderHist();
+    current=rec;
+    $('result').innerHTML=resultCard(rec);bindResult(rec);
+    $('cast').textContent='再 起 一 卦';
+    toast('已存入历史，可收藏或复制解卦');
+  }else{
+    $('cast').textContent='掷 币 成 爻（'+lines.length+'/6）';
+  }
+  $('out').innerHTML=h;
+};
+renderMatrix();
+renderHist();
 </script></body></html>
